@@ -318,16 +318,16 @@ function solveCube(start: State): number[] {
 function solveTwoPhase(start: State): number[] | null {
   let best: number[] | null = null;
   const d1min = hPhase1(start);
-  for (let d1 = d1min; d1 <= d1min + 5; d1++) {
+  for (let d1 = d1min; d1 <= d1min + 6; d1++) {
     if (best && d1 >= best.length) break;
-    nodes = 0; nodeCap = 600000; aborted = false;
+    nodes = 0; nodeCap = 800000; aborted = false;
     const sols: { state: State; path: number[] }[] = [];
-    dfsPhase1(cloneState(start), d1, -1, [], sols, 120);
+    dfsPhase1(cloneState(start), d1, -1, [], sols, 160);
     sols.sort((a, b) => hPhase2(a.state) - hPhase2(b.state));
-    for (const sol of sols.slice(0, 32)) {
+    for (const sol of sols.slice(0, 48)) {
       const cap = best ? best.length - d1 - 1 : 22;
       if (cap < hPhase2(sol.state)) continue;
-      const p2 = solvePhase2(sol.state, cap, 120000);
+      const p2 = solvePhase2(sol.state, cap, 200000);
       if (p2) {
         const total = sol.path.concat(p2);
         if (!best || total.length < best.length) best = total;
